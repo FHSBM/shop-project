@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delivery</title>
+</head>
+<body>
+
+<div>
+
+    <a href="/delivery/">Home</a>
+
+    <a href="/delivery/add/">Add Delivery</a>
+
+    <form action="/logout/" method="POST" style="display:inline;">
+
+        {% csrf_token %}
+
+        <button>Logout</button>
+
+    </form>
+
+</div>
+
+<hr>
+
+<h1>All Delivery</h1>
+
+{% for delivery in deliveries %}
+
+    <div>
+
+        <h3>{{ delivery.name }}</h3>
+
+        <p>{{ delivery.phone }}</p>
+
+        <p>{{ delivery.address }}</p>
+
+        <a href="/delivery/edit/{{ delivery.id }}/">Edit</a>
+
+        <a href="/delivery/delete/{{ delivery.id }}/">Delete</a>
+
+    </div>
+
+    <hr>
+
+{% endfor %}
+
+</body>
+</html>

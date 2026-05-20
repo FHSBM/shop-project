@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customers</title>
+</head>
+<body>
+
+<h1>All Customers</h1>
+
+<a href="/">Add Customer</a>
+
+<br><br>
+
+{% for customer in customers %}
+
+    <div>
+        <h3>{{ customer.name }}</h3>
+        <p>{{ customer.phone }}</p>
+        <p>{{ customer.email }}</p>
+
+        <a href="/edit/{{ customer.id }}/">Edit</a>
+        <a href="/delete/{{ customer.id }}/">Delete</a>
+    </div>
+
+    <hr>
+
+{% empty %}
+
+    <p>No customers yet</p>
+
+{% endfor %}
+
+</body>
+</html>
